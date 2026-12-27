@@ -1,13 +1,14 @@
-# Apple Devices Identifiers
+# iDentify
 
-A lightweight Windows desktop application built with WinUI 3 to quickly look up marketing names and internal model identifiers for various Apple devices.
-<img width="1178" height="1190" alt="App showing a MacBook Pro PROLED and its corresponding identifier" src="https://github.com/user-attachments/assets/6b2db670-49e7-4de8-a7ca-b1064ae708a8" />
+A lightweight Windows desktop application built with WinUI3 to quickly look up Hardware Versions for various Apple devices.
+
+<img width="1178" height="1190" alt="App showing a MacBook Neo and its corresponding Hardware Version" src="https://github.com/user-attachments/assets/165e0c1e-9ca4-469b-98c4-b5a8e28ea460" />
 
 ---
 
 ## Features
 
-* **Comprehensive Database**: Covers iPhone, iPad, iPod, Apple TV, Apple Watch, and HomePod models.
+* **Comprehensive Database**: Covers iPhone, iPad, iPod, Apple TV, Apple Watch, HomePod, and Mac models.
 * **Modern UI**: Integrated with a custom immersive title bar.
 * **High-DPI Support**: Automatically scales window dimensions based on system DPI settings at launch to prevent UI flickering.
 
