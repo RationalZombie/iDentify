@@ -7,7 +7,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
-    Title="Apple Devices Identifiers">
+    Title="iDentify">
 
     <Window.SystemBackdrop>
         <MicaBackdrop />
@@ -26,16 +26,20 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
-            <TextBlock Grid.Column="0" x:Name="CustomTitleBar" Text="Apple Device Identifiers" VerticalAlignment="Center" Margin="10,0,0,0" FontSize="28"/>
+            <TextBlock Grid.Column="0" x:Name="CustomTitleBar" Text="iDentify" VerticalAlignment="Center" Margin="10,0,0,0" FontSize="28"/>
         </Grid>
 
         <StackPanel Grid.Row="1" Margin="20,20,20,0">
             <TextBlock Margin="0,0,0,10" TextWrapping="Wrap">
+                <Run Text="Check Apple devices' Hardware Version in seconds"/>
+                <LineBreak/>
                 <Run Text="Updated "/>
                 <Run Text="2026-12" FontWeight="Bold"/>
                 <LineBreak/>
                 <Run Text="Special Thanks: GitHub: "/>
-                <Run Text="pluwen/apple-device-model-list" FontWeight="Bold"/>
+                <Hyperlink NavigateUri="https://github.com/pluwen/apple-device-model-list">
+                    <Run Text="pluwen/apple-device-model-list" FontWeight="Bold"/>            
+                </Hyperlink>
             </TextBlock>
 
             <TextBlock Text="Device Type" Margin="0,0,0,5"/>

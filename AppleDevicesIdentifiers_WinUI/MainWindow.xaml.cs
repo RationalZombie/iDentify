@@ -20,17 +20,16 @@ namespace AppleDevicesIdentifiers_WinUI
     public sealed partial class MainWindow : Window
     {
         private readonly Dictionary<string, List<DeviceItem>> _deviceDatabase = new Dictionary<string, List<DeviceItem>>();
-        // 引入原生的 GetDpiForWindow
+        // Import native Win32 GetDpiForWindow
         [System.Runtime.InteropServices.DllImport("user32.dll")]
         private static extern uint GetDpiForWindow(IntPtr hwnd); public MainWindow()
         {
             InitializeComponent();
-            // 【关键修改 1】：将应用程序内容延伸到标题栏区域
+            // Custum title bar
             ExtendsContentIntoTitleBar = true;
-            // 【关键修改 2】：指定哪个控件充当窗口的标题栏（负责响应拖拽、双击最大化等行为）
             SetTitleBar(CustomTitleBar);
 
-            // 【新增】在窗口绘制前直接计算缩放并调整大小，彻底告别闪烁
+            // Scale and resize before rendering the window to prevent flickering.
             var hWnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
             uint dpi = GetDpiForWindow(hWnd);
             double scale = dpi / 96.0;
@@ -38,8 +37,6 @@ namespace AppleDevicesIdentifiers_WinUI
             int scaledWidth = (int)(600 * scale);
             int scaledHeight = (int)(600 * scale);
             AppWindow.Resize(new Windows.Graphics.SizeInt32(scaledWidth, scaledHeight));
-
-            AppWindow.Changed += AppWindow_Changed;
 
             InitializeDeviceDatabase();
         }
@@ -414,27 +411,6 @@ namespace AppleDevicesIdentifiers_WinUI
             {
                 LblIdentifier.Text = string.Empty;
             }
-        }
-        #endregion
-
-        #region 3.Windowing
-        private void AppWindow_Changed(Microsoft.UI.Windowing.AppWindow sender, Microsoft.UI.Windowing.AppWindowChangedEventArgs args)
-        {
-            if (args.DidSizeChange)
-            {
-                UpdateTitleBarLayout();
-            }
-        }
-
-        private void UpdateTitleBarLayout()
-        {
-            if (CustomTitleBar?.XamlRoot == null || AppWindow == null) return;
-
-            double scale = CustomTitleBar.XamlRoot.RasterizationScale;
-            double rightInsetDip = AppWindow.TitleBar.RightInset / scale;
-            double leftInsetDip = AppWindow.TitleBar.LeftInset / scale;
-
-            CustomTitleBar.Margin = new Thickness(leftInsetDip, 0, rightInsetDip, 0);
         }
         #endregion
 
